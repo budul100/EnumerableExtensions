@@ -1,16 +1,10 @@
 <Solution>
   <Folder Name="/Additionals/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
     <File Path="README.md" />
   </Folder>
   <Project Path="EnumerableExtensions/EnumerableExtensions.csproj" />
   <Project Path="EnumerableExtensionsTests/EnumerableExtensionsTests.csproj" />
-  <Properties Name="AutomaticVersions" Scope="PostLoad">
-    <Property Name="AssemblyInfoVersionType.Release|Any CPU" Value="SettingsVersion" />
-    <Property Name="AssemblyVersionSettings.Release|Any CPU" Value="None.IncrementOnDemand.NoneWithAutoReset.NoneWithAutoReset" />
-    <Property Name="InheritWinAppVersionFrom.Release|Any CPU" Value="None" />
-    <Property Name="UpdateAssemblyFileVersion.Release|Any CPU" Value="False" />
-    <Property Name="UpdateAssemblyInfoVersion.Release|Any CPU" Value="False" />
-    <Property Name="UpdateAssemblyVersion.Release|Any CPU" Value="True" />
-    <Property Name="UpdatePackageVersion.Release|Any CPU" Value="False" />
-  </Properties>
 </Solution>

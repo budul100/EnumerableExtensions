@@ -1,43 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net10.0</TargetFramework>
-		<AssemblyName>EnumerableExtensions</AssemblyName>
-		<Version>2.1.0</Version>
-		<FileVersion>$(Version)</FileVersion>
-		<AssemblyVersion>$(Version)</AssemblyVersion>
-		<Authors>budul</Authors>
-		<Description>Multiple extension methods to determine, manipulate and adjust enumerable data</Description>
-		<RepositoryUrl>https://github.com/budul100/EnumerableExtensions</RepositoryUrl>
+  <PropertyGroup>
+    <Version>2.1.0</Version>
+    <PackageId>budul.EnumerableExtensions</PackageId>
+    <Description>Multiple extension methods to determine, manipulate and adjust enumerable data</Description>
+    <PackageTags>enumerables;enumerable-helpers;extensions</PackageTags>
+    <PackageProjectUrl>https://github.com/budul100/EnumerableExtensions</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/budul100/EnumerableExtensions</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
 
-		<PackageId>budul.EnumerableExtensions</PackageId>
-		<PackageLicenseExpression>MIT</PackageLicenseExpression>
-		<PackageTags>Enumerables, Enumerable helpers</PackageTags>
-		<PackageProjectUrl>https://www.nuget.org/packages/budul.EnumerableExtensions</PackageProjectUrl>
-		<PackageReadmeFile>README.md</PackageReadmeFile>
+  <!-- Public methods have no XML docs yet, silence CS1591 until they do -->
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
 
-		<DebugType>portable</DebugType>
-		<OutputType>Library</OutputType>
-		<IncludeSymbols>true</IncludeSymbols>
-		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
-		<EmbedUntrackedSources>true</EmbedUntrackedSources>
-		<GenerateDocumentationFile>true</GenerateDocumentationFile>
-		<PublishRepositoryUrl>true</PublishRepositoryUrl>
-
-		<!-- Public methods have no XML docs yet, silence CS1591 until they do -->
-		<NoWarn>$(NoWarn);CS1591</NoWarn>
-
-		<!-- No package by default-->
-		<GeneratePackageOnBuild>false</GeneratePackageOnBuild>
-	</PropertyGroup>
-
-	<!-- Package for release only -->
-	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
-		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<None Include="../README.md" Pack="true" PackagePath="\" />
-	</ItemGroup>
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
 
 </Project>
