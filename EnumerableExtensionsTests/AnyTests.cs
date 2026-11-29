@@ -1,30 +1,17 @@
-﻿using System.Linq;
+using System.Linq;
 using EnumerableExtensions;
 using EnumerableExtensionsTests.Commons;
 using Xunit;
 
 namespace EnumerableExtensionsTests;
 
-public class Any
+public class AnyTests
     : Base
 {
     #region Public Methods
 
     [Fact]
-    public void AnyNonDefaultFalse()
-    {
-        disposalCount = 0;
-
-        Assert.False(GetWithDisposal<TestObject>(
-            default,
-            default,
-            default).AnyItemNonDefault());
-
-        Assert.Equal(1, disposalCount);
-    }
-
-    [Fact]
-    public void AnyNonDefaultTrue()
+    public void AnyItemNonDefault_NonDefaultItem_ReturnsTrue()
     {
         disposalCount = 0;
 
@@ -37,7 +24,20 @@ public class Any
     }
 
     [Fact]
-    public void IfAny()
+    public void AnyItemNonDefault_OnlyDefaults_ReturnsFalse()
+    {
+        disposalCount = 0;
+
+        Assert.False(GetWithDisposal<TestObject>(
+            default,
+            default,
+            default).AnyItemNonDefault());
+
+        Assert.Equal(1, disposalCount);
+    }
+
+    [Fact]
+    public void IfAny_NullSource_ReturnsEmpty()
     {
         TestParent[] values = default;
         var result = values.IfAny()
@@ -47,7 +47,7 @@ public class Any
     }
 
     [Fact]
-    public void NonDefaults()
+    public void NonDefaults_MixedItems_ReturnsOnlyNonDefaults()
     {
         disposalCount = 0;
 

@@ -6,7 +6,7 @@ using Xunit;
 
 namespace EnumerableExtensionsTests;
 
-public class Chain
+public class ChainTests
     : Base
 {
     #region Private Fields
@@ -18,7 +18,17 @@ public class Chain
     #region Public Methods
 
     [Fact]
-    public void DistinctSuccessive()
+    public void DistinctSuccessive_NullItems_TreatsNullAsValue()
+    {
+        var x = GetWithDisposal("a", "a", default, default, "a", "a");
+
+        var result = x.DistinctSuccessive();
+
+        Assert.Equal(3, result.Count());
+    }
+
+    [Fact]
+    public void DistinctSuccessive_RepeatedItems_ReturnsOneItemPerRun()
     {
         var a = new object();
         var b = new object();
@@ -31,17 +41,7 @@ public class Chain
     }
 
     [Fact]
-    public void DistinctSuccessiveNull()
-    {
-        var x = GetWithDisposal("a", "a", default, default, "a", "a");
-
-        var result = x.DistinctSuccessive();
-
-        Assert.Equal(3, result.Count());
-    }
-
-    [Fact]
-    public void DistinctSuccessiveValueTypes()
+    public void DistinctSuccessive_ValueTypes_ReturnsOneItemPerRun()
     {
         var result = GetWithDisposal(1, 1, 2, 2, 1).DistinctSuccessive().ToArray();
 
@@ -49,7 +49,16 @@ public class Chain
     }
 
     [Fact]
-    public void ToConsecutivePairs()
+    public void ToConsecutivePairs_EmptySource_ReturnsEmpty()
+    {
+        var result = Array.Empty<string>()
+            .ToConsecutivePairs((x, y) => new { x, y }).ToArray();
+
+        Assert.Empty(result);
+    }
+
+    [Fact]
+    public void ToConsecutivePairs_Items_ReturnsOverlappingPairs()
     {
         disposalCount = 0;
 
@@ -62,16 +71,16 @@ public class Chain
     }
 
     [Fact]
-    public void ToConsecutivePairsEmpty()
+    public void ToConsecutiveTriples_EmptySource_ReturnsEmpty()
     {
         var result = Array.Empty<string>()
-            .ToConsecutivePairs((x, y) => new { x, y }).ToArray();
+            .ToConsecutiveTriples((x, y, z) => new { x, y, z }).ToArray();
 
         Assert.Empty(result);
     }
 
     [Fact]
-    public void ToConsecutiveTriples()
+    public void ToConsecutiveTriples_Items_ReturnsOverlappingTriples()
     {
         disposalCount = 0;
 
@@ -84,16 +93,7 @@ public class Chain
     }
 
     [Fact]
-    public void ToConsecutiveTriplesEmpty()
-    {
-        var result = Array.Empty<string>()
-            .ToConsecutiveTriples((x, y, z) => new { x, y, z }).ToArray();
-
-        Assert.Empty(result);
-    }
-
-    [Fact]
-    public void ToConsecutiveTriplesWithTooLess()
+    public void ToConsecutiveTriples_TooFewItems_ReturnsPaddedTriples()
     {
         disposalCount = 0;
 
@@ -106,7 +106,7 @@ public class Chain
     }
 
     [Fact]
-    public void ToPairs()
+    public void ToPairs_Items_ReturnsPairs()
     {
         disposalCount = 0;
 
@@ -119,7 +119,7 @@ public class Chain
     }
 
     [Fact]
-    public void ToPairsValidatesEagerly()
+    public void ToPairs_NullGetter_ThrowsImmediately()
     {
         // No enumeration, the exception must be thrown by the call itself
         Assert.Throws<ArgumentNullException>(
@@ -127,7 +127,7 @@ public class Chain
     }
 
     [Fact]
-    public void ToTriples()
+    public void ToTriples_Items_ReturnsTriples()
     {
         disposalCount = 0;
 
@@ -140,7 +140,7 @@ public class Chain
     }
 
     [Fact]
-    public void ToTriplesWithTooLess()
+    public void ToTriples_TooFewItems_ReturnsEmpty()
     {
         disposalCount = 0;
 

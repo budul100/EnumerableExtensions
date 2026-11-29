@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using EnumerableExtensions;
 using EnumerableExtensionsTests.Commons;
@@ -6,13 +6,23 @@ using Xunit;
 
 namespace EnumerableExtensionsTests;
 
-public class Convert
+public class ConvertTests
     : Base
 {
     #region Public Methods
 
     [Fact]
-    public void ToArrayOrDefault()
+    public void ToArrayOrDefault_AnySource_EnumeratesOnce()
+    {
+        disposalCount = 0;
+
+        GetWithDisposal("a", "b", "c").ToArrayOrDefault();
+
+        Assert.Equal(1, disposalCount);
+    }
+
+    [Fact]
+    public void ToArrayOrDefault_NullOrEmpty_ReturnsDefault()
     {
         var valuesDefault = default(IEnumerable<TestObject>);
         var valuesEmpty = Array.Empty<TestObject>();
@@ -24,17 +34,17 @@ public class Convert
     }
 
     [Fact]
-    public void ToArrayOrDefaultWithDisposal()
+    public void ToListOrDefault_AnySource_EnumeratesOnce()
     {
         disposalCount = 0;
 
-        GetWithDisposal("a", "b", "c").ToArrayOrDefault();
+        GetWithDisposal("a", "b", "c").ToListOrDefault();
 
         Assert.Equal(1, disposalCount);
     }
 
     [Fact]
-    public void ToListOrDefault()
+    public void ToListOrDefault_NullOrEmpty_ReturnsDefault()
     {
         var valuesDefault = default(IEnumerable<TestObject>);
         var valuesEmpty = Array.Empty<TestObject>();
@@ -43,16 +53,6 @@ public class Convert
         Assert.True(valuesDefault.ToListOrDefault() == default);
         Assert.True(valuesEmpty.ToListOrDefault() == default);
         Assert.False(valuesNonDefault.ToListOrDefault() == default);
-    }
-
-    [Fact]
-    public void ToListOrDefaultWithDisposal()
-    {
-        disposalCount = 0;
-
-        GetWithDisposal("a", "b", "c").ToListOrDefault();
-
-        Assert.Equal(1, disposalCount);
     }
 
     #endregion Public Methods

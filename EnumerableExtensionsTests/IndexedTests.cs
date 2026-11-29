@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using EnumerableExtensions;
 using EnumerableExtensionsTests.Commons;
@@ -6,25 +6,13 @@ using Xunit;
 
 namespace EnumerableExtensionsTests;
 
-public class Indexed
+public class IndexedTests
     : Base
 {
     #region Public Methods
 
     [Fact]
-    public void Count()
-    {
-        var values1 = GetWithDisposal(DateTime.Today);
-        var values2 = GetWithDisposal("a", "b", "c", "d");
-        var values3 = default(IEnumerable<object>);
-
-        Assert.Equal(1, values1.Count());
-        Assert.Equal(4, values2.Count());
-        Assert.Equal(0, values3.Count());
-    }
-
-    [Fact]
-    public void CountEqualsOrSingleFalse()
+    public void CountEqualsOrSingle_DifferentCounts_ReturnsFalse()
     {
         var values1 = GetWithDisposal(DateTime.Today, DateTime.Today.AddDays(1), DateTime.Today.AddDays(-11));
         var values2 = Array.Empty<int>();
@@ -40,7 +28,7 @@ public class Indexed
     }
 
     [Fact]
-    public void CountEqualsOrSingleTrue()
+    public void CountEqualsOrSingle_EqualCounts_ReturnsTrue()
     {
         var values1 = GetWithDisposal(DateTime.Today);
         var values2 = Array.Empty<int>();
@@ -56,7 +44,19 @@ public class Indexed
     }
 
     [Fact]
-    public void Indexes()
+    public void Count_NonGenericSources_ReturnsItemCount()
+    {
+        var values1 = GetWithDisposal(DateTime.Today);
+        var values2 = GetWithDisposal("a", "b", "c", "d");
+        var values3 = default(IEnumerable<object>);
+
+        Assert.Equal(1, values1.Count());
+        Assert.Equal(4, values2.Count());
+        Assert.Equal(0, values3.Count());
+    }
+
+    [Fact]
+    public void Indexes_SourcesOfDifferentLength_ReturnsLongestIndexRange()
     {
         var values1 = GetWithDisposal(DateTime.Today, DateTime.Today.AddDays(1), DateTime.Today.AddDays(-11));
         var values2 = Array.Empty<int>();

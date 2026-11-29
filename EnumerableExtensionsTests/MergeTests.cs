@@ -4,7 +4,7 @@ using Xunit;
 
 namespace EnumerableExtensionsTests;
 
-public class Merge
+public class MergeTests
     : Base
 {
     #region Private Fields
@@ -17,22 +17,7 @@ public class Merge
     #region Public Methods
 
     [Fact]
-    public void MergeDefault()
-    {
-        disposalCount = 0;
-
-        var result = GetWithDisposal<string>(
-            default,
-            default,
-            default).Merge();
-
-        Assert.True(result == default);
-
-        Assert.Equal(1, disposalCount);
-    }
-
-    [Fact]
-    public void MergeDistincted()
+    public void Merge_Distinct_ReturnsDistinctValues()
     {
         disposalCount = 0;
 
@@ -47,7 +32,7 @@ public class Merge
     }
 
     [Fact]
-    public void MergeEmpty()
+    public void Merge_EmptySource_ReturnsDefault()
     {
         disposalCount = 0;
 
@@ -62,7 +47,7 @@ public class Merge
     }
 
     [Fact]
-    public void MergeNonDefault()
+    public void Merge_NonDefaultItems_ReturnsText()
     {
         disposalCount = 0;
 
@@ -77,13 +62,43 @@ public class Merge
     }
 
     [Fact]
-    public void MergeNumbersAreSortedNumerically()
+    public void Merge_NotDistinct_KeepsDuplicates()
+    {
+        disposalCount = 0;
+
+        var result = GetWithDisposal(
+            "c",
+            "b",
+            "c").Merge(preventDistinct: true);
+
+        Assert.Equal("b,c,c", result);
+
+        Assert.Equal(1, disposalCount);
+    }
+
+    [Fact]
+    public void Merge_NullSource_ReturnsDefault()
+    {
+        disposalCount = 0;
+
+        var result = GetWithDisposal<string>(
+            default,
+            default,
+            default).Merge();
+
+        Assert.True(result == default);
+
+        Assert.Equal(1, disposalCount);
+    }
+
+    [Fact]
+    public void Merge_Numbers_AreSortedNumerically()
     {
         Assert.Equal("2,10", items.Merge());
     }
 
     [Fact]
-    public void MergePropertySkipsNullItems()
+    public void Merge_PropertyWithNullItems_SkipsNullItems()
     {
         disposalCount = 0;
 
@@ -99,7 +114,7 @@ public class Merge
     }
 
     [Fact]
-    public void MergeSorted()
+    public void Merge_Sorted_ReturnsSortedValues()
     {
         disposalCount = 0;
 
@@ -114,22 +129,7 @@ public class Merge
     }
 
     [Fact]
-    public void MergeUndistincted()
-    {
-        disposalCount = 0;
-
-        var result = GetWithDisposal(
-            "c",
-            "b",
-            "c").Merge(preventDistinct: true);
-
-        Assert.Equal("b,c,c", result);
-
-        Assert.Equal(1, disposalCount);
-    }
-
-    [Fact]
-    public void MergeUnsorted()
+    public void Merge_Unsorted_KeepsOrder()
     {
         disposalCount = 0;
 
@@ -144,7 +144,7 @@ public class Merge
     }
 
     [Fact]
-    public void MergeValueTypesKeepDefaultValues()
+    public void Merge_ValueTypes_KeepsDefaultValues()
     {
         Assert.Equal("0,1,2", itemsArray.Merge());
     }

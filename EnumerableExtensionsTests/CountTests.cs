@@ -5,13 +5,13 @@ using Xunit;
 
 namespace EnumerableExtensionsTests;
 
-public class Count
+public class CountTests
     : Base
 {
     #region Public Methods
 
     [Fact]
-    public void CountOrDefaultEnumeratesOnce()
+    public void CountOrDefault_AnySource_EnumeratesOnce()
     {
         disposalCount = 0;
 
@@ -21,7 +21,17 @@ public class Count
     }
 
     [Fact]
-    public void MaxOrDefault()
+    public void MaxOrDefault_AnySource_EnumeratesOnce()
+    {
+        disposalCount = 0;
+
+        Assert.Equal(3, GetWithDisposal(3, 1, 2).MaxOrDefault());
+
+        Assert.Equal(1, disposalCount);
+    }
+
+    [Fact]
+    public void MaxOrDefault_EmptyOrValues_ReturnsDefaultOrMax()
     {
         var valuesDefaultInt = Array.Empty<int>();
         var valuesDefaultDateTime = Array.Empty<DateTime>();
@@ -32,17 +42,7 @@ public class Count
     }
 
     [Fact]
-    public void MaxOrDefaultEnumeratesOnce()
-    {
-        disposalCount = 0;
-
-        Assert.Equal(3, GetWithDisposal(3, 1, 2).MaxOrDefault());
-
-        Assert.Equal(1, disposalCount);
-    }
-
-    [Fact]
-    public void MaxOrNull()
+    public void MaxOrNull_EmptyOrValues_ReturnsNullOrMax()
     {
         var valuesDefaultInt = Array.Empty<int>();
         var valuesDefaultDateTime = Array.Empty<DateTime>();
@@ -53,7 +53,7 @@ public class Count
     }
 
     [Fact]
-    public void MinOrDefault()
+    public void MinOrDefault_EmptyOrValues_ReturnsDefaultOrMin()
     {
         var valuesDefaultInt = Array.Empty<int>();
         var valuesDefaultDateTime = Array.Empty<DateTime>();
@@ -64,7 +64,7 @@ public class Count
     }
 
     [Fact]
-    public void MinOrNull()
+    public void MinOrNull_EmptyOrValues_ReturnsNullOrMin()
     {
         var valuesDefaultInt = Array.Empty<int>();
         var valuesDefaultDateTime = Array.Empty<DateTime>();

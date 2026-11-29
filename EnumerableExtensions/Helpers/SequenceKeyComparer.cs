@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace EnumerableExtensions;
+namespace EnumerableExtensions.Helpers;
 
 internal sealed class SequenceKeyComparer<T>
     : IEqualityComparer<T[]>

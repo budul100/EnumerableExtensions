@@ -5,7 +5,7 @@ using Xunit;
 
 namespace EnumerableExtensionsTests;
 
-public class Compare
+public class CompareTests
     : Base
 {
     #region Private Fields
@@ -18,16 +18,7 @@ public class Compare
     #region Public Methods
 
     [Fact]
-    public void ContainsOrEmpty()
-    {
-        var element = new TestObject(1);
-
-        Assert.True(GetWithDisposal(default, element, default).ContainsOrEmpty(element));
-        Assert.True(Array.Empty<TestObject>().ContainsOrEmpty(element));
-    }
-
-    [Fact]
-    public void ContainsOrEmptyEnumeratesOnce()
+    public void ContainsOrEmpty_AnySource_EnumeratesOnce()
     {
         disposalCount = 0;
 
@@ -37,7 +28,16 @@ public class Compare
     }
 
     [Fact]
-    public void EqualsOrDefaultWithNull()
+    public void ContainsOrEmpty_ContainedOrEmpty_ReturnsTrue()
+    {
+        var element = new TestObject(1);
+
+        Assert.True(GetWithDisposal(default, element, default).ContainsOrEmpty(element));
+        Assert.True(Array.Empty<TestObject>().ContainsOrEmpty(element));
+    }
+
+    [Fact]
+    public void EqualsOrDefault_NullSequence_ComparesAsDefault()
     {
         Assert.True(((int[])null).EqualsOrDefault([1]));
         Assert.False(current.EqualsOrDefault(null));
