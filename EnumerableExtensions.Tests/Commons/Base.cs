@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace EnumerableExtensionsTests.Commons;
+namespace EnumerableExtensions.Tests.Commons;
 
 public abstract class Base
 {

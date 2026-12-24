@@ -1,10 +1,9 @@
 using System;
 using System.Collections.Generic;
-using EnumerableExtensions;
-using EnumerableExtensionsTests.Commons;
+using EnumerableExtensions.Tests.Commons;
 using Xunit;
 
-namespace EnumerableExtensionsTests;
+namespace EnumerableExtensions.Tests;
 
 public class IndexedTests
     : Base

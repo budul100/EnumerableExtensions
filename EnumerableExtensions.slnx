@@ -6,5 +6,5 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="EnumerableExtensions/EnumerableExtensions.csproj" />
-  <Project Path="EnumerableExtensionsTests/EnumerableExtensionsTests.csproj" />
+  <Project Path="EnumerableExtensions.Tests/EnumerableExtensions.Tests.csproj" />
 </Solution>

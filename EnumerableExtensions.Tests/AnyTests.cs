@@ -1,9 +1,8 @@
 using System.Linq;
-using EnumerableExtensions;
-using EnumerableExtensionsTests.Commons;
+using EnumerableExtensions.Tests.Commons;
 using Xunit;
 
-namespace EnumerableExtensionsTests;
+namespace EnumerableExtensions.Tests;
 
 public class AnyTests
     : Base

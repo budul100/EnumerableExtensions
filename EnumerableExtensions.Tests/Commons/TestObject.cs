@@ -1,4 +1,4 @@
-namespace EnumerableExtensionsTests.Commons;
+namespace EnumerableExtensions.Tests.Commons;
 
 internal sealed class TestObject
 {

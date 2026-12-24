@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace EnumerableExtensionsTests.Commons;
+namespace EnumerableExtensions.Tests.Commons;
 
 internal sealed class TestParent(IEnumerable<TestObject> testObjects)
 {
